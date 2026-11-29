@@ -39,7 +39,8 @@ nav li a:hover{color:var(--accent)}
 /* hero */
 .hero-wrap{background:radial-gradient(900px 380px at 15% 0%,rgba(59,91,219,.10),transparent 70%),radial-gradient(700px 320px at 95% 20%,rgba(13,148,136,.09),transparent 70%)}
 #hero{padding-top:90px;padding-bottom:70px}
-.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center}
+/* .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center} */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:56px;align-items:center}
 .hero-side{justify-self:center;width:100%;max-width:320px}
 #hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;letter-spacing:-.04em}
 .typed{font:700 clamp(1.4rem,3.4vw,2.2rem) var(--display);color:var(--accent);margin:18px 0 20px;min-height:1.3em}
@@ -62,7 +63,8 @@ nav li a.btn-dl:hover{color:#fff}
 .social svg{width:18px;height:18px;fill:currentColor}
 .edu-box{margin-top:20px;padding:18px 20px;display:grid;gap:16px}
 .edu-box h4{font-size:.9rem;color:var(--navy);margin-bottom:10px}
-.edu-box div div{display:flex;gap:10px;flex-wrap:wrap}
+/* .edu-box div div{display:flex;gap:10px;flex-wrap:wrap}*/
+.edu-box .logos{display:flex;flex-direction:row;gap:10px;flex-wrap:wrap}
 .edu-box .logo-tile{width:48px;height:48px;border-radius:10px;box-shadow:none;font-size:.9rem}
 .logo-tile{width:64px;height:64px;border-radius:14px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}
 .logo-tile img{width:78%;height:78%;object-fit:contain}
@@ -337,8 +339,10 @@ const logo = o => o.logo
 // Education and experience logo box under the photo
 const uniq = list => list.filter((o, i, a) => a.findIndex(x => x.org === o.org) === i);
 $("eduBox").innerHTML =
-  `<div><h4>Education</h4><div>${uniq(education).map(logo).join("")}</div></div>
-   <div><h4>Professional Experience</h4><div>${uniq(experience).map(logo).join("")}</div></div>`;
+  // `<div><h4>Education</h4><div>${uniq(education).map(logo).join("")}</div></div>
+  //  <div><h4>Professional Experience</h4><div>${uniq(experience).map(logo).join("")}</div></div>`;
+  `<div><h4>Education</h4><div class="logos">${uniq(education).map(logo).join("")}</div></div>
+   <div><h4>Professional Experience</h4><div class="logos">${uniq(experience).map(logo).join("")}</div></div>`;
 
 // Stats row
 $("stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
