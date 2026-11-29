@@ -416,6 +416,7 @@ const projects = [
 /* ===== END OF CONTENT ===== */
 
 const $ = id => document.getElementById(id);
+const driveImg = u => { const m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(u); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : u; };
 const initials = s => s.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
 const logo = o => o.logo
   ? `<div class="logo-tile" title="${o.org}"><img src="${o.logo}" alt="${o.org} logo" onerror="this.parentNode.className='logo-tile mono';this.parentNode.textContent='${initials(o.org)}'"></div>`
@@ -461,7 +462,8 @@ $("eduList").innerHTML = education.map(job).join("");
 
 // Projects: image tiles, hover summary, click for the overview
 const grads = [["#3b5bdb","#0d9488"],["#0f1b3d","#3b5bdb"],["#0d9488","#0f1b3d"],["#4c6ef5","#7048e8"],["#1e3a8a","#0d9488"],["#364fc7","#0f766e"]];
-const projImgs = p => p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : []);
+// const projImgs = p => p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : []);
+const projImgs = p => (p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : [])).map(driveImg);
 $("projectList").innerHTML = projects.map((p, i) => {
   const im = projImgs(p);
   return `<article class="pt" data-cat="${p.cat}" data-i="${i}" tabindex="0" role="button" aria-label="${p.title}: open overview" style="--a:${grads[i % 6][0]};--b:${grads[i % 6][1]}">
@@ -518,7 +520,8 @@ $("projectList").addEventListener("keydown", e => {
 dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
 
 // Image reel used by competition cards
-const rotator = (imgs, alt, cls = "") => !imgs || !imgs.length ? "" :
+// const rotator = (imgs, alt, cls = "") => !imgs || !imgs.length ? "" :
+const rotator = (imgs0, alt, cls = "", imgs = (imgs0 || []).map(driveImg)) => !imgs.length ? "" :
   `<span class="rot ${cls}"><span class="track">${imgs.concat(imgs[0]).map((s, k) =>
     `<img src="${s}" alt="${k < imgs.length ? alt + ", photo " + (k + 1) : ""}" draggable="false">`).join("")}</span>${
     imgs.length > 1 ? `<span class="dots">${imgs.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</span>` : ""}</span>`;
