@@ -39,12 +39,11 @@ nav li a:hover{color:var(--accent)}
 /* hero */
 .hero-wrap{background:radial-gradient(900px 380px at 15% 0%,rgba(59,91,219,.10),transparent 70%),radial-gradient(700px 320px at 95% 20%,rgba(13,148,136,.09),transparent 70%)}
 #hero{padding-top:90px;padding-bottom:70px}
-/* .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:56px;align-items:center} */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,28vw,340px);gap:clamp(24px,5vw,64px);align-items:center}
 .hero-text{container-type:inline-size}
 .hero-side{justify-self:center;width:100%;max-width:320px}
 #hero h1{font-size:clamp(2rem,5vw,4rem);font-size:clamp(2rem,10.5cqi,4.8rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;overflow-wrap:break-word}
-.typed{font:700 clamp(1.4rem,3.4vw,2.2rem) var(--display);color:var(--accent);margin:18px 0 20px;min-height:1.3em}
+.typed{font-family:var(--display);font-weight:700;font-size:clamp(.95rem,3.5cqi,1.9rem);color:var(--accent);margin:18px 0 20px;min-height:1.5em;white-space:nowrap;overflow:hidden}
 .typed b{display:inline-block;width:3px;height:1em;background:var(--teal);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .caption{max-width:46ch;font-size:1.15rem;color:var(--muted)}
@@ -140,7 +139,8 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
 .copy{color:var(--muted);font-size:.92rem}
 
 @media(max-width:820px){
-  section{padding:64px 6vw} 
+  .typed{font-size:1.25rem;white-space:normal;min-height:2.7em}
+  section{padding:64px 6vw}
   #hero{padding-top:60px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-side{justify-self:start}
@@ -265,12 +265,6 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
 /* ===== EDIT YOUR CONTENT HERE ===== */
 
 // Animated lines under your name. They type out one after another.
-// const lines = [
-//   "I design low-latency autonomy stacks built to run reliably on constrained edge hardware.",
-//   "I re-engineer deep learning backbones integrating custom modules for real-world robustness.",
-//   "I teach autonomous vehicles to see clearly through rain, snow, and sensor degradation."
-// ];
-
 const lines = [
   "I build low-latency autonomy for the edge.",
   "I re-engineer deep learning for robustness.",
@@ -283,7 +277,7 @@ const lines = [
    Logos from "education" and "experience" also appear in the small box under your photo on the home screen. */
 const experience = [
   {org:"imec USA", logo:"assets/imec-logo.png", title:"Applied Researcher - Automotive Sensing", when:"Jan 2025 – Present", where:"Michigan",
-   points:["I build and re-engineer deep learning models to keep autonomous perception reliable in adverse weather.", "My work spans the full lifecycle—from sensor integration and real-world data collection to model architecture design and validation—benchmarked across datasets like KITTI, nuScenes, DENSE, and Seeing Through Fog.", "Currently, I'm building contextual-temporal fusion pipelines that combine spatial context with cross-frame memory for high-accuracy, low-latency perception."]}, //,"Another achievement.","A third achievement."]},
+   points:["I build and re-engineer deep learning models to keep autonomous perception reliable in adverse weather.", "My work spans the full lifecycle—from sensor integration and real-world data collection to model architecture design and validation—benchmarked across datasets like KITTI, nuScenes, DENSE, and Seeing Through Fog.", "Currently, I'm building contextual-temporal fusion pipelines that combine spatial context with cross-frame memory for high-accuracy, low-latency perception."]},
   {org:"Rivian", logo:"assets/Rivian-Logo.png", title:"Previous Job Title", when:"May 2024 – Aug 2024", where:"California",
    points:["Built an end-to-end LiDAR perception pipeline starting from raw PCAP packet ingestion and point-cloud streaming to 3D object detection, lane line extraction, and drivable path estimation.", "Benchmarked multiple OEM LiDAR sensors against standardized test cases, and developed optical sensor simulations to replicate OEM scan patterns since NDA restrictions prevented on-road data collection."]},
   {org:"ZoomRx", logo:"assets/zoomrx.png", title:"Business Associate", when:"Aug 2021 – Jul 2022", where:"Chennai",
@@ -347,8 +341,6 @@ const logo = o => o.logo
 // Education and experience logo box under the photo
 const uniq = list => list.filter((o, i, a) => a.findIndex(x => x.org === o.org) === i);
 $("eduBox").innerHTML =
-  // `<div><h4>Education</h4><div>${uniq(education).map(logo).join("")}</div></div>
-  //  <div><h4>Professional Experience</h4><div>${uniq(experience).map(logo).join("")}</div></div>`;
   `<div><h4>Education</h4><div class="logos">${uniq(education).map(logo).join("")}</div></div>
    <div><h4>Professional Experience</h4><div class="logos">${uniq(experience).map(logo).join("")}</div></div>`;
 
@@ -390,7 +382,6 @@ document.querySelectorAll(".photo").forEach(el => {
   el.addEventListener("contextmenu", e => e.preventDefault());
   el.addEventListener("dragstart", e => e.preventDefault());
 });
-  
 </script>
 </body>
 </html>
