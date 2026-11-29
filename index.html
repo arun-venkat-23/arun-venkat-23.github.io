@@ -46,6 +46,7 @@ nav li a:hover{color:var(--accent)}
 .typed{font-family:var(--display);font-weight:700;font-size:clamp(.95rem,3.5cqi,1.9rem);color:var(--accent);margin:18px 0 20px;min-height:1.5em;white-space:nowrap;overflow:hidden}
 .typed b{display:inline-block;width:3px;height:1em;background:var(--teal);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+.hero-about{max-width:52ch;font-size:1.05rem;margin:16px 0 0}
 .caption{max-width:46ch;font-size:1.15rem;color:var(--muted)}
 .stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px}
 .stat{padding-left:14px;border-left:3px solid var(--accent)}
@@ -70,17 +71,13 @@ nav li a.btn-dl:hover{color:#fff}
 .logo-tile.mono{font:800 1.1rem var(--display);color:var(--accent);background:var(--accent-soft)}
 
 /* about */
-.about{max-width:760px}
 .photo{width:100%;max-width:380px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
 .photo::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--accent),var(--teal))}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-.about-text p{font-size:1.05rem}
-.about-text p+p{margin-top:16px}
 
 /* resume */
 .sub{font:800 1.3rem var(--display);color:var(--navy);margin:0 0 22px}
 .sub:not(:first-of-type){margin-top:56px}
-#about .resume-grid{margin-top:56px}
 .resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .resume-grid .sub{margin-top:0}
 .tl{display:grid;gap:18px}
@@ -93,21 +90,83 @@ nav li a.btn-dl:hover{color:#fff}
 .job .where{font-size:.9rem;color:var(--muted);margin-bottom:8px}
 .job ul{padding-left:18px}.job li{margin-top:4px}
 
+/* competitions */
+.cmp-list{display:grid;gap:18px}
+.cmp{padding:0;overflow:hidden}
+.cmp-head{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34%,360px) 28px;gap:24px;align-items:center;padding:20px 24px;cursor:pointer}
+.cmp-head:hover{background:var(--accent-soft)}
+.cmp-head:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.cmp-main{display:flex;gap:18px;align-items:flex-start;min-width:0}
+.cmp-main .logo-tile{width:56px;height:56px}
+.cmp-name{display:block;font:800 1.25rem var(--display);color:var(--navy)}
+.cmp-result{display:inline-block;margin:8px 0 2px;background:var(--accent-soft);color:var(--accent);font:700 .85rem var(--display);border-radius:999px;padding:3px 14px}
+.cmp-head:hover .cmp-result{background:var(--white)}
+.cmp-meta{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--muted);font-size:.9rem;margin-top:4px}
+.cmp-sum{display:block;font-size:.94rem;margin-top:8px}
+.chev{width:28px;height:28px;fill:var(--navy);flex:none;transition:transform .3s}
+.cmp.open .chev{transform:rotate(180deg)}
+.cmp-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.cmp.open .cmp-panel{grid-template-rows:1fr}
+.cmp-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .35s}
+.cmp.open .cmp-in{visibility:visible}
+.cmp-pad{padding:4px 24px 26px}
+.cmp-pad h4{font-size:1rem;margin-bottom:12px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.area{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.area strong{font-family:var(--display);color:var(--navy)}
+.area p{font-size:.92rem;color:var(--muted);margin-top:4px}
+.rot{display:block;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--teal))}
+.cmp-rot{aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line)}
+.track{display:flex;height:100%;transition:transform .8s ease}
+.rot img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+@media(max-width:760px){
+  .cmp-head{grid-template-columns:minmax(0,1fr) 28px;gap:16px}
+  .cmp-main{grid-column:1;grid-row:1}
+  .chev{grid-column:2;grid-row:1}
+  .cmp-rot{grid-column:1 / -1;grid-row:2}
+}
+
 /* projects */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 28px}
 .filters button{font:600 .9rem var(--body);border:1px solid var(--line);background:var(--white);color:var(--text);border-radius:999px;padding:7px 18px;cursor:pointer}
 .filters button:hover{border-color:var(--accent)}
 .filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
-.proj{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.proj:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(15,27,61,.12)}
-.thumb{height:176px;display:grid;place-items:center;font:800 3rem var(--display);color:rgba(255,255,255,.9);background:linear-gradient(135deg,var(--a),var(--b))}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.proj .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tag{align-self:flex-start;font-weight:600;font-size:.78rem;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 10px}
-.proj h3{font-size:1.15rem}.proj p{font-size:.94rem;color:var(--muted)}
-.proj a{margin-top:auto;font-weight:600;font-size:.92rem}
-.proj.hide{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.pt{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--line);box-shadow:var(--shadow);background:linear-gradient(135deg,var(--a),var(--b));transition:transform .25s,box-shadow .25s}
+.pt:hover,.pt:focus-visible{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,27,61,.18)}
+.pt-reel{position:absolute;inset:0;overflow:hidden}
+.pt-track{display:flex;height:100%;transition:transform .8s ease}
+.pt-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.pt-ph{position:absolute;inset:0;display:grid;place-items:center;font:800 3.4rem var(--display);color:rgba(255,255,255,.9)}
+.pt-cap{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(15,27,61,.82));transition:opacity .25s}
+.pt-cap h3{color:#fff;font-size:1.05rem}
+.pt-tag{display:inline-block;font-weight:600;font-size:.74rem;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 9px;margin-bottom:4px}
+.pt-over{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:rgba(255,255,255,.95);opacity:0;transition:opacity .25s}
+.pt:hover .pt-over,.pt:focus-within .pt-over{opacity:1}
+.pt:hover .pt-cap{opacity:0}
+.pt-over h3{font-size:1.1rem}
+.pt-over p{font-size:.92rem;line-height:1.5}
+.pt-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.pt-gh{display:inline-flex;gap:6px;align-items:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.85rem}
+.pt-gh:hover{background:var(--accent);color:#fff}
+.pt-gh svg{width:16px;height:16px;fill:currentColor}
+.pt-priv{font-size:.82rem;color:var(--muted);font-weight:600}
+.pt-more{font-weight:700;font-size:.85rem;color:var(--accent)}
+.pt.hide{display:none}
+@media(hover:none){.pt-over{display:none}}
+#projModal{border:none;border-radius:18px;padding:0;width:min(640px,92vw);max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(15,27,61,.35);color:var(--text)}
+#projModal::backdrop{background:rgba(15,27,61,.55);backdrop-filter:blur(3px)}
+.pm-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:1.4rem;line-height:1;cursor:pointer;color:var(--navy);z-index:1}
+.pm-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pm-pad{padding:24px 26px 28px}
+.pm-pad h3{font-size:1.5rem;margin:4px 0 8px}
+.pm-pad h4{font-size:.95rem;color:var(--accent);margin:18px 0 4px}
+.pm-tech{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.pm-tech span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:600;color:var(--navy);background:var(--bg)}
+.pm-priv{color:var(--muted);font-weight:600;margin-top:18px}
 
 .note{color:var(--muted);margin:-22px 0 32px}
 
@@ -165,8 +224,9 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
   <nav aria-label="Main">
     <a class="logo" href="#hero">Arunachalam Venkatachalam</a>
     <ul>
-      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#competitions">Competitions</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="btn-dl" href="https://drive.google.com/file/d/1AUzC8QomNsdSSwDJgJilBkSAFBHLh75i/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
@@ -180,6 +240,8 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
  <div class="hero-grid">
   <div class="hero-text">
   <h1>Arunachalam Venkatachalam</h1>
+  <!-- ABOUT (optional): two or three short sentences about you. Delete this paragraph if you do not want it. -->
+  <p class="hero-about">Placeholder: a short intro about you, in two or three sentences. What you do, what you care about and what you are working on.</p>
   <p class="typed" aria-live="off"><span id="typed"></span><b aria-hidden="true"></b></p>
   <p class="caption">Fueling the future with code and caffeine: Building self-driving dreams, one cup of inspiration at a time.</p>
   <div class="stats" id="stats"></div>
@@ -201,17 +263,10 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
 </section>
 </div>
 
-<!-- ABOUT: photo on the left, write-up on the right -->
-<section id="about">
-  <div class="eyebrow">About</div>
-  <h2>A short headline about you</h2>
-  <div class="about">
-    <div class="about-text">
-      <p>First paragraph: what you do day to day and the kind of problems you enjoy solving.</p>
-      <p>Second paragraph: your background, what you are proud of, and what came before your current work.</p>
-      <p>Third paragraph: what you do outside work, and what you are looking for next.</p>
-    </div>
-  </div>
+<!-- EXPERIENCE AND EDUCATION -->
+<section id="experience">
+  <div class="eyebrow">Experience</div>
+  <h2>Where I've worked and studied</h2>
   <div class="resume-grid">
     <div>
       <h3 class="sub">Experience</h3>
@@ -231,12 +286,25 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
   <div class="skill-groups" id="skillGroups"></div>
 </section>
 
+<section id="competitions">
+  <div class="eyebrow">Competitions</div>
+  <h2>Student competitions</h2>
+  <p class="note">Click a competition to see what I worked on.</p>
+  <div class="cmp-list" id="compList"></div>
+</section>
+
 <section id="projects">
   <div class="eyebrow">Projects</div>
   <h2>Selected projects</h2>
+  <p class="note">Hover for a summary, click for the overview.</p>
   <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
   <div class="grid" id="projectList"></div>
 </section>
+
+<dialog id="projModal" aria-labelledby="pmTitle">
+  <button class="pm-close" aria-label="Close" data-close>&times;</button>
+  <div id="pmBody"></div>
+</dialog>
 
 <section id="contact">
   <div class="eyebrow">Contact</div>
@@ -288,14 +356,12 @@ const education = [
   {org:"Texas A&M University", logo:"assets/TAMU.jpg", title:"Master of Science, Robotics and Controls", when:"2022 – 2024", where:"College Station, TX",
    points:["GPA 4/4", "Activities: SAE Autodrive Team, Events Coordinator at Energy Research society"]},
   {org:"SASTRA Deemed University", logo:"assets/sastralogo.png", title:"Bachelor of Technology, Mechanical Engineering", when:"2017 – 2021", where:"Thanjavur, TN (India)",
-   points:["GPA 8.98/10", "Graduated with honors. Top 2% of the graduating cohort. Dean's List all four years.",,
-  "Activities: SASTRA Racing Team, SASTRA Handball Team, National Service Scheme."]}
+   points:["GPA 8.98/10", "Graduated with honors. Top 2% of the graduating cohort. Dean's List all four years.", "Activities: SASTRA Racing Team, SASTRA Handball Team, National Service Scheme."]}
 ];
 
 // Key numbers shown under your name. Keep it to two or three that are real and measurable.
 const stats = [
   ["3+", "Years of Deep Learning experience"],
-  // ["4", "Scholarship awards"],
   ["#2", "SAE Autodrive Challenge 2024, 2025"],
   ["#3", "Electric Solar Vehicle Championship 2019"]
 ];
@@ -307,14 +373,44 @@ const skills = [
   {group:"Tools and Frameworks", items:[["PyTorch",5],["ROS",4.5],["Docker",4],["Git",4.5]]}
 ];
 
-// Projects: img can be "" (shows a gradient tile with the first letter)
+// Competitions: click to expand. imgs = photos that slide on the right (event, team, awards).
+const competitions = [
+  {name:"SAE AutoDrive Challenge", logo:"", result:"#2", when:"2024 and 2025", where:"Location", team:"Texas A&M team",
+   summary:"One line on the competition and what your team had to do.",
+   imgs:["assets/competitions/sae1.jpg","assets/competitions/sae2.jpg","assets/competitions/sae3.jpg"],
+   areas:[
+     {title:"Sensor drivers", desc:"What you built and the result."},
+     {title:"Time synchronization", desc:"What you built and the result."},
+     {title:"Calibration", desc:"What you built and the result."}
+   ]},
+  {name:"Electric Solar Vehicle Championship", logo:"", result:"All India 3rd, professional category", when:"2019", where:"Location", team:"SASTRA Racing Team",
+   summary:"Our team's first attempt at the national event.",
+   imgs:["assets/competitions/esvc1.jpg","assets/competitions/esvc2.jpg","assets/competitions/esvc3.jpg"],
+   areas:[
+     {title:"Vehicle design", desc:"What you built and the result."},
+     {title:"Powertrain and electronics", desc:"What you built and the result."},
+     {title:"Race strategy", desc:"What you built and the result."}
+   ]}
+];
+
+// Projects. short = one line on hover. problem / requirements / approach / result = the click-through overview.
+// imgs = photos that slide automatically (2 to 4). link = "" for a private repo.
 const projects = [
-  {title:"Project One",   cat:"Deep Learning", desc:"One or two sentences on what it does and the result.", link:"https://github.com/yourusername/project-one",   img:""},
-  {title:"Project Two",   cat:"Autonomy",      desc:"One or two sentences on what it does and the result.", link:"https://github.com/yourusername/project-two",   img:""},
-  {title:"Project Three", cat:"Data",          desc:"One or two sentences on what it does and the result.", link:"https://github.com/yourusername/project-three", img:""},
-  {title:"Project Four",  cat:"Deep Learning", desc:"One or two sentences on what it does and the result.", link:"https://github.com/yourusername/project-four",  img:""},
-  {title:"Project Five",  cat:"Autonomy",      desc:"One or two sentences on what it does and the result.", link:"https://github.com/yourusername/project-five",  img:""},
-  {title:"Project Six",   cat:"Data",          desc:"One or two sentences on what it does and the result.", link:"https://github.com/yourusername/project-six",   img:""}
+  {title:"Project One", cat:"Perception", short:"One line shown on hover.", link:"https://github.com/yourusername/project-one",
+   imgs:["assets/projects/one-1.jpg","assets/projects/one-2.jpg","assets/projects/one-3.jpg"],
+   problem:"What was going wrong or missing, in one or two sentences.",
+   requirements:"The constraints: accuracy, latency, hardware, deadline.",
+   approach:"What you built and the key decisions.",
+   result:"A measurable outcome.",
+   tech:["Python","ROS 2","PyTorch"]},
+  {title:"Project Two", cat:"Control", short:"One line shown on hover.", link:"https://github.com/yourusername/project-two",
+   imgs:[],
+   problem:"What was going wrong or missing.", requirements:"The constraints.", approach:"What you built.", result:"The outcome.",
+   tech:["C++","MATLAB"]},
+  {title:"Project Three", cat:"Machine Learning", short:"One line shown on hover.", link:"",
+   imgs:[],
+   problem:"What was going wrong or missing.", requirements:"The constraints.", approach:"What you built.", result:"The outcome.",
+   tech:["Python"]}
 ];
 
 /* ===== END OF CONTENT ===== */
@@ -363,21 +459,120 @@ const job = j => `<article class="card job">${logo(j)}<div>
 $("expList").innerHTML = experience.map(job).join("");
 $("eduList").innerHTML = education.map(job).join("");
 
-// Projects + filters
+// Projects: image tiles, hover summary, click for the overview
 const grads = [["#3b5bdb","#0d9488"],["#0f1b3d","#3b5bdb"],["#0d9488","#0f1b3d"],["#4c6ef5","#7048e8"],["#1e3a8a","#0d9488"],["#364fc7","#0f766e"]];
-$("projectList").innerHTML = projects.map((p, i) =>
-  `<article class="card proj" data-cat="${p.cat}">
-    <div class="thumb" style="--a:${grads[i % 6][0]};--b:${grads[i % 6][1]}">${p.img ? `<img src="${p.img}" alt="${p.title}">` : p.title[0]}</div>
-    <div class="body"><span class="tag">${p.cat}</span><h3>${p.title}</h3><p>${p.desc}</p>
-    <a href="${p.link}" target="_blank" rel="noopener">View project →</a></div></article>`).join("");
+const projImgs = p => p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : []);
+$("projectList").innerHTML = projects.map((p, i) => {
+  const im = projImgs(p);
+  return `<article class="pt" data-cat="${p.cat}" data-i="${i}" tabindex="0" role="button" aria-label="${p.title}: open overview" style="--a:${grads[i % 6][0]};--b:${grads[i % 6][1]}">
+    ${im.length ? `<div class="pt-reel"><div class="pt-track">${im.concat(im[0]).map(s => `<img src="${s}" alt="" draggable="false">`).join("")}</div></div>` : `<div class="pt-ph">${p.title[0]}</div>`}
+    <div class="pt-cap"><span class="pt-tag">${p.cat}</span><h3>${p.title}</h3></div>
+    <div class="pt-over"><h3>${p.title}</h3><p>${p.short || p.desc || ""}</p>
+      <div class="pt-actions">${p.link ? `<a class="pt-gh" href="${p.link}" target="_blank" rel="noopener" aria-label="${p.title} on GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>` : `<span class="pt-priv">Private repository</span>`}<span class="pt-more">Overview →</span></div>
+    </div></article>`;
+}).join("");
 
 const cats = ["All", ...new Set(projects.map(p => p.cat))];
 $("filters").innerHTML = cats.map((c, i) => `<button aria-pressed="${i === 0}" data-c="${c}">${c}</button>`).join("");
 $("filters").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelectorAll(".proj").forEach(p => p.classList.toggle("hide", b.dataset.c !== "All" && p.dataset.cat !== b.dataset.c));
+  document.querySelectorAll(".pt").forEach(p => p.classList.toggle("hide", b.dataset.c !== "All" && p.dataset.cat !== b.dataset.c));
 });
+
+// Continuous image reels for project tiles (pause while the mouse is over a tile)
+document.querySelectorAll(".pt-reel").forEach((r, idx) => {
+  const tr = r.firstElementChild, n = tr.children.length - 1;
+  if (n < 2 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let k = 0, paused = false;
+  const tile = r.closest(".pt");
+  tile.addEventListener("mouseenter", () => paused = true);
+  tile.addEventListener("mouseleave", () => paused = false);
+  setTimeout(() => setInterval(() => {
+    if (paused) return;
+    if (k === n) { tr.style.transition = "none"; tr.style.transform = "translateX(0)"; k = 0; void tr.offsetWidth; tr.style.transition = ""; }
+    tr.style.transform = `translateX(-${++k * 100}%)`;
+  }, 3200), idx * 500);
+});
+
+// Project overview window
+const dlg = $("projModal");
+const openProj = i => {
+  const p = projects[i], im = projImgs(p);
+  const part = (h, t) => t ? `<h4>${h}</h4><p>${t}</p>` : "";
+  $("pmBody").innerHTML = `${im.length ? `<img class="pm-img" src="${im[0]}" alt="${p.title}" draggable="false">` : ""}
+    <div class="pm-pad"><span class="pt-tag">${p.cat}</span><h3 id="pmTitle">${p.title}</h3>
+    ${part("The problem", p.problem)}${part("What was required", p.requirements)}${part("What I built", p.approach)}${part("Result", p.result)}
+    ${p.tech && p.tech.length ? `<div class="pm-tech">${p.tech.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
+    ${p.link ? `<a class="btn-dl" href="${p.link}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>View code on GitHub</a>` : `<p class="pm-priv">The code is in a private repository.</p>`}</div>`;
+  dlg.showModal();
+};
+$("projectList").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const t = e.target.closest(".pt"); if (t) openProj(+t.dataset.i);
+});
+$("projectList").addEventListener("keydown", e => {
+  const t = e.target.closest(".pt");
+  if (t && e.target === t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProj(+t.dataset.i); }
+});
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+
+// Image reel used by competition cards
+const rotator = (imgs, alt, cls = "") => !imgs || !imgs.length ? "" :
+  `<span class="rot ${cls}"><span class="track">${imgs.concat(imgs[0]).map((s, k) =>
+    `<img src="${s}" alt="${k < imgs.length ? alt + ", photo " + (k + 1) : ""}" draggable="false">`).join("")}</span>${
+    imgs.length > 1 ? `<span class="dots">${imgs.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</span>` : ""}</span>`;
+
+// Competitions (expandable)
+$("compList").innerHTML = competitions.map((c, i) => `
+<article class="card cmp">
+  <button class="cmp-head" aria-expanded="false" aria-controls="cmp${i}" ${c.imgs && c.imgs.length ? "" : 'style="grid-template-columns:minmax(0,1fr) 28px"'}>
+    <span class="cmp-main">
+      ${logo({org:c.name, logo:c.logo})}
+      <span>
+        <span class="cmp-name">${c.name}</span>
+        <span class="cmp-result">${c.result}</span>
+        <span class="cmp-meta"><span>${c.where}</span><span>${c.when}</span>${c.team ? `<span>${c.team}</span>` : ""}</span>
+        <span class="cmp-sum">${c.summary}</span>
+      </span>
+    </span>
+    ${rotator(c.imgs, c.name, "cmp-rot")}
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+  </button>
+  <div class="cmp-panel" id="cmp${i}"><div class="cmp-in"><div class="cmp-pad">
+    <h4>What I worked on</h4>
+    <div class="areas">${c.areas.map(a => `<div class="area"><strong>${a.title}</strong><p>${a.desc}</p></div>`).join("")}</div>
+  </div></div></div>
+</article>`).join("");
+$("compList").addEventListener("click", e => {
+  const b = e.target.closest(".cmp-head"); if (!b) return;
+  const open = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", String(!open));
+  b.closest(".cmp").classList.toggle("open", !open);
+});
+
+// Continuous image reels for competition cards
+(function startReels(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  document.querySelectorAll(".rot").forEach((r, idx) => {
+    const tr = r.querySelector(".track"), n = tr.children.length - 1, dots = r.querySelectorAll(".dots i");
+    if (n < 2) return;
+    let k = 0, paused = false;
+    const show = (i, anim = true) => {
+      tr.style.transition = anim ? "" : "none";
+      tr.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle("on", j === i % n));
+    };
+    const card = r.closest(".card");
+    card.addEventListener("mouseenter", () => paused = true);
+    card.addEventListener("mouseleave", () => paused = false);
+    setTimeout(() => setInterval(() => {
+      if (paused) return;
+      if (k === n) { k = 0; show(0, false); void tr.offsetWidth; }
+      show(++k);
+    }, 3500), idx * 700);
+  });
+})();
 
 // Block right-click and dragging on the photo
 document.querySelectorAll(".photo").forEach(el => {
