@@ -32,7 +32,7 @@ h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;marg
 header{position:sticky;top:0;z-index:10;background:rgba(248,250,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 6vw;flex-wrap:wrap;gap:8px}
 .logo{font:800 1.15rem var(--display);color:var(--navy)}
-nav ul{list-style:none;padding:0;display:flex;gap:26px}
+nav ul{list-style:none;padding:0;display:flex;gap:18px}
 nav li a{color:var(--text);font-weight:500;font-size:.95rem}
 nav li a:hover{color:var(--accent)}
 
@@ -76,11 +76,7 @@ nav li a.btn-dl:hover{color:#fff}
 .photo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 
 /* resume */
-.sub{font:800 1.3rem var(--display);color:var(--navy);margin:0 0 22px}
-.sub:not(:first-of-type){margin-top:56px}
-.resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.resume-grid .sub{margin-top:0}
-.tl{display:grid;gap:18px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
 .job{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:22px}
 .job .logo-tile{width:52px;height:52px}
 .job .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
@@ -113,7 +109,9 @@ nav li a.btn-dl:hover{color:#fff}
 .cmp.open .cmp-in{visibility:visible}
 .cmp-pad{padding:4px 24px 26px}
 .cmp-pad h4{font-size:1rem;margin-bottom:12px}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.area .rot{margin:0 0 14px;aspect-ratio:16/10}
+.area .rot-btn{width:34px;height:34px;font-size:1.4rem}
 .area{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
 .area strong{font-family:var(--display);color:var(--navy)}
 .area p{font-size:.92rem;color:var(--muted);margin-top:4px}
@@ -128,6 +126,25 @@ nav li a.btn-dl:hover{color:#fff}
   .cmp-top{grid-template-columns:1fr}
   .rot{margin:0 16px 16px}
 }
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:24px}
+.vid{margin:0}
+.vid-frame,.vid-play{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid-frame iframe,.vid-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-play{padding:0;cursor:pointer;background-size:cover;background-position:center}
+.vid-play span{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(15,27,61,.75);transition:background .2s}
+.vid-play span::after{content:"";position:absolute;left:26px;top:19px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vid-play:hover span,.vid-play:focus-visible span{background:var(--accent)}
+.vid-cap{font-size:.9rem;color:var(--muted);margin-top:8px}
+
+/* thesis */
+.th-list{display:grid;gap:22px}
+.th-text{padding:24px}
+.th-sum{margin:14px 0}
+.th .pm-tech{margin:14px 0}
+.th .cmp-pad{padding-top:6px}
+.cmp-more{margin-top:18px;font-weight:600}
 
 /* projects */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 28px}
@@ -203,7 +220,6 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
   #hero{padding-top:60px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-side{justify-self:start}
-  .resume-grid{grid-template-columns:1fr;gap:48px}
   nav ul{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -225,7 +241,9 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
     <a class="logo" href="#hero">Arunachalam Venkatachalam</a>
     <ul>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#thesis">Thesis</a></li>
       <li><a href="#competitions">Competitions</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -263,20 +281,18 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
 </section>
 </div>
 
-<!-- EXPERIENCE AND EDUCATION -->
+<!-- EXPERIENCE -->
 <section id="experience">
   <div class="eyebrow">Experience</div>
-  <h2>Where I've worked and studied</h2>
-  <div class="resume-grid">
-    <div>
-      <h3 class="sub">Experience</h3>
-      <div class="tl" id="expList"></div>
-    </div>
-    <div>
-      <h3 class="sub">Education</h3>
-      <div class="tl" id="eduList"></div>
-    </div>
-  </div>
+  <h2>Professional experience</h2>
+  <div class="tl" id="expList"></div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="eyebrow">Education</div>
+  <h2>Education</h2>
+  <div class="tl" id="eduList"></div>
 </section>
 
 <section id="skills">
@@ -284,6 +300,12 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
   <h2>Tools and strengths</h2>
   <p class="note">Stars show how confident I am with each skill.</p>
   <div class="skill-groups" id="skillGroups"></div>
+</section>
+
+<section id="thesis">
+  <div class="eyebrow">Thesis</div>
+  <h2>Theses</h2>
+  <div class="th-list" id="thesisList"></div>
 </section>
 
 <section id="competitions">
@@ -374,22 +396,24 @@ const skills = [
 ];
 
 // Competitions: click to expand. imgs = photos that slide on the right (event, team, awards).
+// videos = a YouTube link, a Google Drive video link, or a video file such as "assets/videos/run1.mp4".
+//   Use a plain link, or {src:"...", title:"Caption shown under the video"}.
 const competitions = [
-  {name:"SAE AutoDrive Challenge", logo:"assets/SAElogo.jpg", result:"#2", when:"Aug 2023 - Feb 2025", where:"Ann Arbor", team:"12th Unmanned",
+  {name:"SAE AutoDrive Challenge", logo:"assets/SAElogo.jpg", result:"#2", more:{label:"See my master's thesis", href:"#thesis"}, when:"Aug 2023 - Feb 2025", where:"Ann Arbor", team:"12th Unmanned", videos:[],
    summary:"I’m incredibly proud of what our five-person team—the smallest in the competition—achieved after taking over this project midway without proper knowledge transfer and rebuilding it from scratch. Leading perception and planning, I worked late nights alongside the team to bring the entire stack from perception to controls to life within a year, ultimately clinching second runner-up.",
-   imgs:["https://drive.google.com/file/d/1tW5W9vePFmWExmzCzMIVtFJ5s1Oce4Dn/view?usp=drive_link","https://drive.google.com/file/d/144JOTHZpVLj3SQ1CbqLsZgY4m48EHNJf/view?usp=drive_link", "https://drive.google.com/file/d/1WrpUjdZagicVH0ZyEOpVZ4BA8SisOXdb/view?usp=drive_link", "https://drive.google.com/file/d/14YzGUzfsdjtSLkfmTtLjue1KJFvmoclt/view?usp=drive_link", "https://drive.google.com/file/d/1662luv-26oH0NkEHSLkzxqvtYCxja6V8/view?usp=drive_link", "https://drive.google.com/file/d/18KIJl8mqISLcHMbAYH1OefX4klpap5il/view?usp=drive_link",  "https://drive.google.com/file/d/14_HPEQ7w6M1siu7gMvppW-ha658XRvjA/view?usp=drive_link", "https://drive.google.com/file/d/17e9krEgB0X8InYnTayTfnH496sWyJPB9/view?usp=drive_link", "https://drive.google.com/file/d/1jqg1f5TAxQJIM1PL5Wn0kN8bgvkg_y4q/view?usp=drive_link", "https://drive.google.com/file/d/1YZa7-28K8vWbkkcHIs5FLTgl5MHbNPRs/view?usp=drive_link", "https://drive.google.com/file/d/17EtrCtsK3Mt145mj8jUar8jr0Y6Kg7sJ/view?usp=drive_link", "https://drive.google.com/file/d/1kpwcszgUd-nJJcM0QRXSInW09CHUAoYN/view?usp=drive_link", "https://drive.google.com/file/d/1lvBUTrZ1wS1D0qRbT5fQsWrTakAaGjlj/view?usp=drive_link"],
+   imgs:["https://drive.google.com/file/d/1tW5W9vePFmWExmzCzMIVtFJ5s1Oce4Dn/view?usp=drive_link", "https://drive.google.com/file/d/144JOTHZpVLj3SQ1CbqLsZgY4m48EHNJf/view?usp=drive_link", "https://drive.google.com/file/d/1WrpUjdZagicVH0ZyEOpVZ4BA8SisOXdb/view?usp=drive_link", "https://drive.google.com/file/d/14YzGUzfsdjtSLkfmTtLjue1KJFvmoclt/view?usp=drive_link", "https://drive.google.com/file/d/1662luv-26oH0NkEHSLkzxqvtYCxja6V8/view?usp=drive_link", "https://drive.google.com/file/d/18KIJl8mqISLcHMbAYH1OefX4klpap5il/view?usp=drive_link", "https://drive.google.com/file/d/14_HPEQ7w6M1siu7gMvppW-ha658XRvjA/view?usp=drive_link", "https://drive.google.com/file/d/17e9krEgB0X8InYnTayTfnH496sWyJPB9/view?usp=drive_link", "https://drive.google.com/file/d/1jqg1f5TAxQJIM1PL5Wn0kN8bgvkg_y4q/view?usp=drive_link", "https://drive.google.com/file/d/1YZa7-28K8vWbkkcHIs5FLTgl5MHbNPRs/view?usp=drive_link", "https://drive.google.com/file/d/17EtrCtsK3Mt145mj8jUar8jr0Y6Kg7sJ/view?usp=drive_link", "https://drive.google.com/file/d/1kpwcszgUd-nJJcM0QRXSInW09CHUAoYN/view?usp=drive_link", "https://drive.google.com/file/d/1lvBUTrZ1wS1D0qRbT5fQsWrTakAaGjlj/view?usp=drive_link"],
    areas:[
-     {title:"Sensor drivers", desc:"What you built and the result."},
-     {title:"Time synchronization", desc:"What you built and the result."},
-     {title:"Calibration", desc:"What you built and the result."}
+     {title:"Perception", desc:"What you built and the result.", imgs:[]},
+     {title:"Planning", desc:"What you built and the result.", imgs:[]},
+     {title:"Calibration", desc:"What you built and the result.", imgs:[]}
    ]},
-  {name:"Electric Solar Vehicle Championship", logo:"assets/ESVClogo.png", result:"All India 3rd, professional category", when:"2019", where:"Chandigarh, India", team:"SASTRA Racing Team",
-   summary:"Collaborated in a 25-member student team to design and build an electric solar vehicle from scratch—spanning chassis, brakes, suspension, steering, solar, and drivetrain. As part of the transmission team on this student-funded project, I worked on initial CAD design to procurement and logistics, helping our rookie team secure 2nd Runner-Up out of 50 competing teams from all over India.",
-   imgs:["https://drive.google.com/file/d/1_uREUSFpmo-Prr37gZ1j8xlaICHwY-zy/view?usp=drive_link", "https://drive.google.com/file/d/1q8GGvO2k1BQsFxMqcuDiaWhzApre6HX9/view?usp=drive_link", "https://drive.google.com/file/d/1K4G4HUoUFsj8ucaSYyD0GhaweM0jqsPc/view?usp=drive_link", "https://drive.google.com/file/d/1pUe32kTs8dLpFsNwRKR1a9BUPCapnSLL/view?usp=drive_link", "https://drive.google.com/file/d/14xXnLDJbaapAi5ZCGhRreNBNpdN3WN7w/view?usp=drive_link", "https://drive.google.com/file/d/1zlaa3T3fduQ-YVKCrkp-SZfJG8TcMFZx/view?usp=drive_link", "https://drive.google.com/file/d/1aH86X8ryZ-kMtD6J3JreMXwksiA0pCam/view?usp=drive_link", "https://drive.google.com/file/d/1swZhWcJRMqQlfczrVY76s6NPY9qyh0KL/view?usp=drive_link", "https://drive.google.com/file/d/1ZJKroCc1fG8aAYdjFl3hedEtDcOlF06A/view?usp=drive_link", "https://drive.google.com/file/d/1Z-2PJlUvSupIBF__E3R8zCytarZFuQHK/view?usp=drive_link"],
+  {name:"Electric Solar Vehicle Championship", logo:"assets/ESVClogo.png", result:"All India 3rd, professional category", when:"May 2018 - Dec 2019", where:"Chandigarh, India", team:"SASTRA Racing Team", videos:[],
+   summary:"Collaborated in a 25-member student team to design and build an electric solar vehicle from scratch—spanning research, design, procurement, fabrication, validation, and testing. As part of the transmission team on this student-funded project, I worked on initial CAD design, component selection, material procurement, custom manufacturing, and vehicle integration of battery, motor, gearbox, couplings, helping our rookie team secure 2nd Runner-Up out of 50 competing teams from all over India. I also mentored the next Formula Bharat junior team",
+   imgs:["https://drive.google.com/file/d/1_uREUSFpmo-Prr37gZ1j8xlaICHwY-zy/view?usp=drive_link", "https://drive.google.com/file/d/1q8GGvO2k1BQsFxMqcuDiaWhzApre6HX9/view?usp=drive_link", "https://drive.google.com/file/d/1K4G4HUoUFsj8ucaSYyD0GhaweM0jqsPc/view?usp=drive_link", "https://drive.google.com/file/d/1pUe32kTs8dLpFsNwRKR1a9BUPCapnSLL/view?usp=drive_link", "https://drive.google.com/file/d/1aH86X8ryZ-kMtD6J3JreMXwksiA0pCam/view?usp=drive_link", "https://drive.google.com/file/d/1swZhWcJRMqQlfczrVY76s6NPY9qyh0KL/view?usp=drive_link", "https://drive.google.com/file/d/1ZJKroCc1fG8aAYdjFl3hedEtDcOlF06A/view?usp=drive_link"],
    areas:[
-     {title:"Vehicle design", desc:"What you built and the result."},
-     {title:"Powertrain and electronics", desc:"What you built and the result."},
-     {title:"Race strategy", desc:"What you built and the result."}
+     {title:"Perception", desc:"What you built and the result.", imgs:[]},
+     {title:"Planning", desc:"What you built and the result.", imgs:[]},
+     {title:"Calibration", desc:"What you built and the result.", imgs:[]}
    ]}
 ];
 
@@ -397,7 +421,7 @@ const competitions = [
 // imgs = photos that slide automatically (2 to 4). link = "" for a private repo.
 const projects = [
   {title:"Project One", cat:"Perception", short:"One line shown on hover.", link:"https://github.com/yourusername/project-one",
-   imgs:["assets/projects/one-1.jpg","https://drive.google.com/file/d/1_uREUSFpmo-Prr37gZ1j8xlaICHwY-zy/view?usp=drive_link","https://drive.google.com/file/d/1q8GGvO2k1BQsFxMqcuDiaWhzApre6HX9/view?usp=drive_link", "https://drive.google.com/file/d/1q8GGvO2k1BQsFxMqcuDiaWhzApre6HX9/view?usp=drive_link"],
+   imgs:["assets/projects/one-1.jpg", "https://drive.google.com/file/d/1_uREUSFpmo-Prr37gZ1j8xlaICHwY-zy/view?usp=drive_link", "https://drive.google.com/file/d/1q8GGvO2k1BQsFxMqcuDiaWhzApre6HX9/view?usp=drive_link", "https://drive.google.com/file/d/1K4G4HUoUFsj8ucaSYyD0GhaweM0jqsPc/view?usp=drive_link"],
    problem:"What was going wrong or missing, in one or two sentences.",
    requirements:"The constraints: accuracy, latency, hardware, deadline.",
    approach:"What you built and the key decisions.",
@@ -411,6 +435,26 @@ const projects = [
    imgs:[],
    problem:"What was going wrong or missing.", requirements:"The constraints.", approach:"What you built.", result:"The outcome.",
    tech:["Python"]}
+];
+
+// Theses: one entry per thesis. imgs = figures that slide on the right. link = "" hides the button.
+const theses = [
+  {level:"Master's thesis", title:"Your master's thesis title", degree:"M.S., Robotics and Controls", school:"Texas A&M University", logo:"assets/Texas_A&M_University_seal.svg", year:"2024", advisor:"Advisor name",
+   summary:"Two or three sentences: the problem, your approach and the headline result. Developed on the SAE AutoDrive vehicle.",
+   link:"", tags:["Perception","Planning","ROS 2"], imgs:[],
+   areas:[
+     {title:"Research question", desc:"What you set out to solve.", imgs:[]},
+     {title:"Method", desc:"What you built.", imgs:[]},
+     {title:"Results", desc:"What you measured.", imgs:[]}
+   ]},
+  {level:"Bachelor's thesis", title:"Your bachelor's thesis title", degree:"B.Tech, Mechanical Engineering", school:"SASTRA Deemed University", logo:"assets/Shanmugha_Arts,_Science,_Technology_&_Research_Academy.svg.webp", year:"2021", advisor:"Advisor name",
+   summary:"Two or three sentences: the problem, your approach and the headline result.",
+   link:"", tags:["Tag one","Tag two"], imgs:[],
+   areas:[
+     {title:"Research question", desc:"What you set out to solve.", imgs:[]},
+     {title:"Method", desc:"What you built.", imgs:[]},
+     {title:"Results", desc:"What you measured.", imgs:[]}
+   ]}
 ];
 
 /* ===== END OF CONTENT ===== */
@@ -462,7 +506,6 @@ $("eduList").innerHTML = education.map(job).join("");
 
 // Projects: image tiles, hover summary, click for the overview
 const grads = [["#3b5bdb","#0d9488"],["#0f1b3d","#3b5bdb"],["#0d9488","#0f1b3d"],["#4c6ef5","#7048e8"],["#1e3a8a","#0d9488"],["#364fc7","#0f766e"]];
-// const projImgs = p => p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : []);
 const projImgs = p => (p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : [])).map(driveImg);
 $("projectList").innerHTML = projects.map((p, i) => {
   const im = projImgs(p);
@@ -519,7 +562,7 @@ $("projectList").addEventListener("keydown", e => {
 });
 dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
 
-// Photo slider for competition cards: arrows, counter, swipe, keyboard, auto-advance, no right-click
+// Photo slider: arrows, counter, swipe, keyboard, auto-advance, no right-click
 const cmpImg = u => { const m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(u); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : u; };
 const slider = (imgs0, alt) => {
   const imgs = (imgs0 || []).map(cmpImg);
@@ -528,6 +571,17 @@ const slider = (imgs0, alt) => {
     ${imgs.map((s, k) => `<img class="${k ? "" : "on"}" src="${s}" alt="${alt}, photo ${k + 1}" draggable="false">`).join("")}
     ${imgs.length > 1 ? `<button class="rot-btn rot-prev" aria-label="Previous photo">&#8249;</button><button class="rot-btn rot-next" aria-label="Next photo">&#8250;</button><span class="rot-count">1 / ${imgs.length}</span>` : ""}
   </div>`;
+};
+
+// Videos: YouTube (click to play), Google Drive videos, or video files
+const ytId = u => { const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(u); return m ? m[1] : null; };
+const driveId = u => { const m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(u); return m ? m[1] : null; };
+const videoCard = v => {
+  const o = typeof v === "string" ? {src:v} : v, y = ytId(o.src), d = driveId(o.src);
+  const cap = o.title ? `<figcaption class="vid-cap">${o.title}</figcaption>` : "";
+  if (y) return `<figure class="vid"><button class="vid-play" data-yt="${y}" aria-label="Play video${o.title ? ": " + o.title : ""}" style="background-image:url(https://i.ytimg.com/vi/${y}/hqdefault.jpg)"><span></span></button>${cap}</figure>`;
+  if (d) return `<figure class="vid"><div class="vid-frame"><iframe src="https://drive.google.com/file/d/${d}/preview" allow="autoplay" allowfullscreen loading="lazy" title="${o.title || "Video"}"></iframe></div>${cap}</figure>`;
+  return `<figure class="vid"><div class="vid-frame"><video src="${o.src}"${o.poster ? ` poster="${o.poster}"` : ""} controls preload="metadata" playsinline controlsList="nodownload" disablePictureInPicture></video></div>${cap}</figure>`;
 };
 
 // Competitions (expandable)
@@ -550,8 +604,10 @@ $("compList").innerHTML = competitions.map((c, i) => {
     ${rot}
   </div>
   <div class="cmp-panel" id="cmp${i}"><div class="cmp-in"><div class="cmp-pad">
+    ${c.videos && c.videos.length ? `<h4>Videos</h4><div class="vids">${c.videos.map(videoCard).join("")}</div>` : ""}
     <h4>What I worked on</h4>
-    <div class="areas">${c.areas.map(a => `<div class="area"><strong>${a.title}</strong><p>${a.desc}</p></div>`).join("")}</div>
+    <div class="areas">${c.areas.map(a => `<div class="area">${slider(a.imgs, a.title)}<strong>${a.title}</strong><p>${a.desc}</p></div>`).join("")}</div>
+    ${c.more ? `<p class="cmp-more"><a href="${c.more.href}">${c.more.label} →</a></p>` : ""}
   </div></div></div>
 </article>`;
 }).join("");
@@ -561,6 +617,29 @@ $("compList").addEventListener("click", e => {
   b.setAttribute("aria-expanded", String(!open));
   b.closest(".cmp").classList.toggle("open", !open);
 });
+
+// Theses
+$("thesisList").innerHTML = theses.map(t => {
+  const rot = slider(t.imgs, t.title);
+  return `<article class="card cmp th">
+    <div class="cmp-top${rot ? "" : " no-img"}">
+      <div class="th-text">
+        <div class="cmp-main">${logo({org:t.school, logo:t.logo})}<span>
+          <span class="cmp-result">${t.level}</span>
+          <span class="cmp-name">${t.title}</span>
+          <span class="cmp-meta"><span>${t.degree}</span><span>${t.school}</span><span>${t.year}</span></span>
+          ${t.advisor ? `<span class="cmp-meta"><span>Advisor: ${t.advisor}</span></span>` : ""}
+        </span></div>
+        <p class="th-sum">${t.summary}</p>
+        ${t.tags && t.tags.length ? `<div class="pm-tech">${t.tags.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
+        ${t.link ? `<a class="btn-dl" href="${t.link}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg>Read the thesis</a>` : ""}
+      </div>
+      ${rot}
+    </div>
+    ${t.areas && t.areas.length ? `<div class="cmp-pad"><h4>Key contributions</h4>
+      <div class="areas">${t.areas.map(a => `<div class="area">${slider(a.imgs, a.title)}<strong>${a.title}</strong><p>${a.desc}</p></div>`).join("")}</div></div>` : ""}
+  </article>`;
+}).join("");
 
 // Slider behavior
 const reduceMotion = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -583,6 +662,15 @@ document.querySelectorAll(".rot").forEach((r, idx) => {
   r.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) step(d < 0 ? 1 : -1); });
   setTimeout(auto, idx * 700);
 });
+
+// Videos: YouTube loads only when clicked. No right-click on video files.
+document.addEventListener("click", e => {
+  const b = e.target.closest(".vid-play"); if (!b) return;
+  const f = document.createElement("div"); f.className = "vid-frame";
+  f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube video"></iframe>`;
+  b.replaceWith(f);
+});
+document.querySelectorAll(".vid video").forEach(v => v.addEventListener("contextmenu", e => e.preventDefault()));
 
 // Block right-click and dragging on the photo
 document.querySelectorAll(".photo").forEach(el => {
