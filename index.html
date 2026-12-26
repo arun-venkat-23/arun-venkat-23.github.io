@@ -491,13 +491,13 @@ const competitions = [
 // Projects. short = one line on hover. problem / requirements / approach / result = the click-through overview.
 // imgs = photos that slide automatically (2 to 4). link = "" for a private repo.
 const projects = [
-  {title:"Project One", cat:"Perception", short:"One line shown on hover.", link:"https://github.com/yourusername/project-one",
-   imgs:["assets/projects/one-1.jpg", "https://drive.google.com/file/d/1_uREUSFpmo-Prr37gZ1j8xlaICHwY-zy/view?usp=drive_link", "https://drive.google.com/file/d/1q8GGvO2k1BQsFxMqcuDiaWhzApre6HX9/view?usp=drive_link", "https://drive.google.com/file/d/1K4G4HUoUFsj8ucaSYyD0GhaweM0jqsPc/view?usp=drive_link"],
-   problem:"What was going wrong or missing, in one or two sentences.",
-   requirements:"The constraints: accuracy, latency, hardware, deadline.",
-   approach:"What you built and the key decisions.",
+  {title:"Thesis/SAE Autodrive", cat:"Robotics", short:"Perception and local-planning for level 4 AV", link:"https://github.com/TAMU-Autodrive-II",
+   imgs:["https://drive.google.com/file/d/1J0Nwho-dJviLE1tvMUTLFY_0DgbziXb6/view?usp=drive_link", "https://drive.google.com/file/d/13BYgHjuvCsIeHEtJ1w0XIIhfoJd6qtkg/view?usp=drive_link", "https://drive.google.com/file/d/1dB6BdIoy_JsUnHYK8-xSCoB7YDeqECpI/view?usp=drive_link", "https://drive.google.com/file/d/15Q4-7toNFeF9ddMSsZ5YDEVzyJlMuOWS/view?usp=drive_link", "https://drive.google.com/file/d/1JSNDKuYTni3ri4RTKiy4vNewKL3gMZlp/view?usp=drive_link", "https://drive.google.com/file/d/1ulitZR1tipor56-cFsBv3zLQMHEB4ucI/view?usp=drive_link", "https://drive.google.com/file/d/1xhPFHeC7iBdLesxSBVHDgP7Nokzciy_N/view?usp=drive_link"],
+   problem:"Developed a real-time perception and local-planning module from scratch for real-world AV",
+   requirements:"Run perception and local planning deterministically at 10 Hz with CAN bus messaging. Streamline multiple 1 Gbps sensor streams to prevent bandwidth bottlenecks, spatially align and time-sync multimodal data to a common coordinate frame, track dynamic objects, and implement behavioral logic for safe vehicle maneuvers.",
+   approach:"Tuned camera exposure, binning, and pixel formats alongside LiDAR refresh rates for long-range density, then built first-principles LiDAR processing and an optimized YOLOv8 detector/traffic-light pipeline. Applied intrinsic/extrinsic calibration, NTP time sync, sensor fusion, and a custom tracker to drive a behavior-aware local planner (intersections, lane changes, wait-and-go) feeding the vehicle controller.",
    result:"A measurable outcome.",
-   tech:["Python","ROS 2","PyTorch"]},
+   tech:["C++", "Python", "PyTorch", "ROS 2", "ROS", "Vehicle dynamics", "NTP/PTP time syncing", "Roboflow", "IP tuning", "MATLAB", "Google Earth", "Kalman Filtering"]},
   {title:"Project Two", cat:"Control", short:"One line shown on hover.", link:"https://github.com/yourusername/project-two",
    imgs:[],
    problem:"What was going wrong or missing.", requirements:"The constraints.", approach:"What you built.", result:"The outcome.",
