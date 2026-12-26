@@ -351,7 +351,7 @@ footer h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:10px}
 <section id="skills">
   <div class="eyebrow">Skills</div>
   <h2>Tools and strengths</h2>
-  <p class="note">Stars show how confident I am with each skill.</p>
+  <p class="note">DL model building on pytorch based on first principles is my day-to-day</p>
   <div class="skill-groups" id="skillGroups"></div>
 </section>
 
@@ -442,10 +442,28 @@ const stats = [
 ];
 
 // Skills: rating from 1 to 5 stars. Half stars work too (for example 4.5).
+// const skills = [
+//   {group:"Machine Learning", items:[["Deep learning",5],["Computer vision",4.5],["Reinforcement learning",4],["Model deployment",4]]},
+//   {group:"Programming",      items:[["Python",5],["C++",4],["SQL",4],["Rust",3.5]]},
+//   {group:"Tools and Frameworks", items:[["PyTorch",5],["ROS",4.5],["Docker",4],["Git",4.5]]}
+// ];
+
+  // {group:"Languages", items:[["Python",4],["C++",4],["C#",4],["MATLAB",4],["SQL",4],["HTML",4]]},
+  // {group:"Tools and OS", items:[["Windows",4],["Linux",4],["ROS",4.5],["Simulink",4],["Wireshark",4],["CUDA",4],["Docker",4],["Git",4.5],["Confluence",4]]},
+  // {group:"Frameworks", items:[["PyTorch",5],["TensorFlow",4],["OpenCV",4],["NumPy",4],["pandas",4],["SciPy",4],["PCL",4],["Eigen",4],["Boost",4]]},
+  // {group:"Path planning", items:[["RRT",4],["A*",4],["Dijkstra",4],["RRT*",4]]},
+  // {group:"State estimation", items:[["Kalman filter",4],["EKF",4],["ESEKF",4],["Bayes filter",4],["Particle filter",4]]},
+  // {group:"Sensors and protocols", items:[["Camera",4],["LiDAR",4],["IMU",4],["Radar",4],["GPS",4],["CAN",4]]}
+
 const skills = [
-  {group:"Machine Learning", items:[["Deep learning",5],["Computer vision",4.5],["Reinforcement learning",4],["Model deployment",4]]},
-  {group:"Programming",      items:[["Python",5],["C++",4],["SQL",4],["Rust",3.5]]},
-  {group:"Tools and Frameworks", items:[["PyTorch",5],["ROS",4.5],["Docker",4],["Git",4.5]]}
+  {group:"Machine Learning", items:["Regression", "Decision Trees", "Boosting", "Clustering", "SVM", "Regularization"]},
+  {group:"Deep Learning", items:["Neural Networks", "CNNs", "Transformers", "Perceivers", "Temporal Transformers", "Probabilistic methods"]},
+  {group:"Languages", items:["Python", "C++", "C#", "MATLAB", "SQL", "HTML", "Bash scripting"]}
+  {group:"Tools and Frameworks", items:["PyTorch", "TensorFlow", "OpenCV", "ROS", "Arduino", "PCL", "Eigen", "Simulink", "Wireshark", "CUDA", "Docker", "Git", "Confluence"]},
+  {group:"Path planning", items:[["RRT","A*","Dijkstra","RRT*"]},
+  {group:"State estimation", items:[["Kalman filter","EKF","ESEKF","Bayes filter","Particle filter"]},
+  {group:"Controls", items:[["PID", "LQR"]]},
+  {group:"Sensors and protocols", items:["RGB/IR/Thermal Cameras","LiDAR", "Radar", "IMU", "GPS", "CAN", "PTP/NTP Time syncing"]]}
 ];
 
 // Competitions: click to expand. imgs = photos that slide on the right (event, team, awards).
@@ -544,10 +562,12 @@ $("eduBox").innerHTML =
 $("stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
 
 // Skills with stars
-const stars = r => [1,2,3,4,5].map(k => `<i style="--p:${Math.round(Math.min(Math.max(r - (k - 1), 0), 1) * 100)}%">★</i>`).join("");
+// const stars = r => [1,2,3,4,5].map(k => `<i style="--p:${Math.round(Math.min(Math.max(r - (k - 1), 0), 1) * 100)}%">★</i>`).join("");
+// $("skillGroups").innerHTML = skills.map(g =>
+//   `<div class="card"><h3>${g.group}</h3>${g.items.map(([n, r]) =>
+//     `<div class="skill-row"><span>${n}</span><span class="stars" role="img" aria-label="${r} out of 5">${stars(r)}</span></div>`).join("")}</div>`).join("");
 $("skillGroups").innerHTML = skills.map(g =>
-  `<div class="card"><h3>${g.group}</h3>${g.items.map(([n, r]) =>
-    `<div class="skill-row"><span>${n}</span><span class="stars" role="img" aria-label="${r} out of 5">${stars(r)}</span></div>`).join("")}</div>`).join("");
+  `<div class="card"><h3>${g.group}</h3><div class="pm-tech">${g.items.map(n => `<span>${n}</span>`).join("")}</div></div>`).join("");
 
 // Resume
 const job = j => `<article class="card job">${logo(j)}<div>
